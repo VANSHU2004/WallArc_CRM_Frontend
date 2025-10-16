@@ -19,12 +19,10 @@ import { BrowserRouter, Route, Routes, Outlet } from "react-router";
 import routerProvider, { NavigateToResource, CatchAllNavigate, UnsavedChangesNotifier, DocumentTitleHandler } from "@refinedev/react-router";
 import { BlogPostList, BlogPostCreate, BlogPostEdit, BlogPostShow } from "./pages/blog-posts";
 import { CategoryList, CategoryCreate, CategoryEdit, CategoryShow } from "./pages/categories";
-import { ColorModeContextProvider } from "./contexts/color-mode";
-import { Header } from "./components/header";
 import { Login } from "./pages/login";
 import { Register } from "./pages/register";
 import { ForgotPassword } from "./pages/forgotPassword";
-import { authProvider } from "./authProvider";
+
 
 
 
@@ -38,13 +36,12 @@ function App() {
         <BrowserRouter>
         <GitHubBanner />
         <RefineKbarProvider>
-            <ColorModeContextProvider>
 <AntdApp>
             <DevtoolsProvider>
                 <Refine dataProvider={dataProvider("https://api.fake-rest.refine.dev")}
-notificationProvider={useNotificationProvider}
-routerProvider={routerProvider}
-authProvider={authProvider} 
+                        notificationProvider={useNotificationProvider}
+                        routerProvider={routerProvider}
+// authProvider={} 
                         resources={[
                             {
                                 name: "blog_posts",
@@ -82,7 +79,7 @@ authProvider={authProvider}
                                     fallback={<CatchAllNavigate to="/login" />}
                                 >
                                         <ThemedLayout
-                                            Header={Header}
+                                            // Header={Header}
                                             Sider={(props) => <ThemedSider {...props} fixed />}
                                         >
                                             <Outlet />
@@ -128,7 +125,6 @@ authProvider={authProvider}
             <DevtoolsPanel />
             </DevtoolsProvider>
             </AntdApp>
-</ColorModeContextProvider>
         </RefineKbarProvider>
         </BrowserRouter>
       );
